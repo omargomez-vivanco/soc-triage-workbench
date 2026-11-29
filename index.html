@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review authentication activity and prepare a SOC case handoff.">
+  <title>SOC Triage Workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./triage.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">▤</span><span>SOC <strong>Triage Workbench</strong></span></div>
+    <div class="actions">
+      <button id="demo" type="button">Load demo</button>
+      <button class="primary" id="import" type="button"><span aria-hidden="true">↑</span> Import CSV</button>
+      <input id="file" type="file" accept=".csv,text/csv" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="overview" aria-labelledby="title">
+      <div class="banner-art" aria-hidden="true">
+        <span class="radar-beam"></span>
+        <span class="radar-dot radar-center"></span>
+        <span class="radar-dot radar-upper"></span>
+        <span class="radar-dot radar-lower"></span>
+      </div>
+      <div class="overview-copy"><div class="eyebrow"><span class="live"></span> AUTHENTICATION TRIAGE</div><h1 id="title">Sign-in investigations</h1><p id="source"></p></div>
+    </section>
+    <dl class="metrics"><div><dt>Alerts</dt><dd id="alert-count">0</dd></div><div><dt>Events</dt><dd id="event-count">0</dd></div><div><dt>Users</dt><dd id="user-count">0</dd></div></dl>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="panel-head"><h2 id="queue-title">Alert queue</h2></div>
+        <ul id="queue"></ul>
+      </section>
+      <section class="panel timeline" aria-labelledby="timeline-title">
+        <div class="panel-head"><h2 id="timeline-title">Event timeline</h2><span class="subtle">UTC · newest first</span></div>
+        <div class="filters">
+          <label>User<select id="user"></select></label>
+          <label>Source IP<select id="ip"></select></label>
+          <button id="clear" type="button">Clear</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Authentication events">
+          <table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">User / Source IP</th><th scope="col">Result</th></tr></thead><tbody id="events"></tbody></table>
+        </div>
+        <div class="table-foot"><span id="event-summary" aria-live="polite"></span><div class="pagination"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
+      </section>
+      <section class="panel case" aria-labelledby="case-title">
+        <div class="panel-head"><h2 id="case-title">Case panel</h2><span id="case-id" class="mono subtle"></span></div>
+        <p id="no-case" class="empty">Select an alert to open a case.</p>
+        <div id="case-content" hidden>
+          <div id="case-severity"></div>
+          <h3 id="case-name"></h3>
+          <p id="case-summary"></p>
+          <label for="disposition">Disposition</label>
+          <select id="disposition">
+            <option>Under review</option><option>Benign activity</option><option>False positive</option><option>Escalate</option>
+          </select>
+          <label for="evidence">Evidence notes</label>
+          <textarea id="evidence" rows="5" placeholder="Record observations and supporting details…"></textarea>
+          <label for="next-steps">Recommended next steps <span class="subtle">(optional)</span></label>
+          <textarea id="next-steps" rows="5" placeholder="Record suggested follow-up actions…"></textarea>
+          <div class="handoff-actions">
+            <button id="preview" type="button" aria-controls="handoff-preview" aria-expanded="false">Preview handoff</button>
+            <button id="export" class="primary" type="button"><span aria-hidden="true">↓</span> Export Markdown</button>
+          </div>
+          <section id="handoff-preview" aria-labelledby="handoff-title" hidden>
+            <h3 id="handoff-title" tabindex="-1"></h3>
+            <div id="handoff-sections"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <footer>Logs and case notes stay in this tab. Download a handoff before closing or replacing the dataset.</footer>
+  </main>
+</body>
+</html>
